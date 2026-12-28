@@ -172,8 +172,15 @@ function setView(slide,index){
  buttons.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===index))
  img.alt=buttons[index].textContent+' · '+slide.querySelector('h3').textContent+' · dados fictícios'
  img.src=buttons[index].dataset.src
+ slide.querySelector('.origin').textContent=buttons[index].dataset.kind
+ if(slide===activeDemo)modal.querySelector('.origin').textContent=buttons[index].dataset.kind
  if(slide===activeDemo){
   modalViews.forEach((btn,i)=>{
+   btn.hidden=!buttons[i]
+   if(btn.hidden){
+    btn.removeAttribute('aria-pressed')
+    return
+   }
    btn.textContent=buttons[i].textContent
    btn.setAttribute('aria-pressed',i===index)
   })

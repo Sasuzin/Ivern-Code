@@ -216,3 +216,8 @@ dialog .views{max-width:96vw;margin:auto}
  .views button{padding-inline:7px;font-size:13px}
  dialog img{max-height:calc(98dvh - 172px)}
 }
+.origin{display:block;text-align:center;font-size:13px;line-height:1.5;color:#b1c9e3;margin-top:8px}
+
+.views button[hidden],.views:has(button:only-child),dialog .views:has(button:nth-child(2)[hidden]){display:none}
+dialog .origin{max-width:94vw;margin:8px auto;color:#e5efff}
+dialog img{margin-inline:auto}
