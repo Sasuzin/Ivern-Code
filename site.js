@@ -173,7 +173,10 @@ function setView(slide,index){
  img.alt=buttons[index].textContent+' · '+slide.querySelector('h3').textContent+' · dados fictícios'
  img.src=buttons[index].dataset.src
  if(slide===activeDemo){
-  modalViews.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===index))
+  modalViews.forEach((btn,i)=>{
+   btn.textContent=buttons[i].textContent
+   btn.setAttribute('aria-pressed',i===index)
+  })
   modal.querySelector('img').src=img.src
   modal.querySelector('img').alt=img.alt
  }

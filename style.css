@@ -208,3 +208,11 @@ dialog img{max-height:calc(98dvh - 116px)}
 }
 @media(max-width:360px){.views button{padding-inline:6px}}
 @media(prefers-reduced-motion:no-preference){.slide.current>.screens{animation:none}}
+.views{flex-wrap:wrap}
+.views button{max-width:100%;padding-inline:12px}
+dialog{width:fit-content}
+dialog .views{max-width:96vw;margin:auto}
+@media(max-width:600px){
+ .views button{padding-inline:7px;font-size:13px}
+ dialog img{max-height:calc(98dvh - 172px)}
+}
