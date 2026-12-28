@@ -175,6 +175,8 @@ function setView(slide,index){
  slide.querySelector('.origin').textContent=buttons[index].dataset.kind
  if(slide===activeDemo)modal.querySelector('.origin').textContent=buttons[index].dataset.kind
  if(slide===activeDemo){
+  resetViewer()
+  modal.querySelector("output").textContent=(index+1)+" / "+buttons.length
   modalViews.forEach((btn,i)=>{
    btn.hidden=!buttons[i]
    if(btn.hidden){
@@ -205,8 +207,8 @@ allSlides.forEach(slide=>{
  }
 })
 modalViews.forEach((button,i)=>button.onclick=()=>setView(activeDemo,i))
-modal.onclick=e=>{if(e.target===modal||e.target===modal.firstElementChild)modal.close()}
-modal.onclose=()=>{activeDemo=null}
+modal.onclick=e=>{if(e.target===modal||e.target.closest('.dismiss'))modal.close()}
+modal.onclose=()=>{if(!modal.open){resetViewer();activeDemo=null}}
 document.querySelectorAll('[data-slide]').forEach(button=>{
  button.onclick=()=>{
   const index=Number(button.dataset.slide)
@@ -217,3 +219,96 @@ document.querySelectorAll('[data-slide]').forEach(button=>{
   get('.filter').scrollIntoView({block:'start'})
  }
 })
+
+// Gestos restritos à área da imagem.
+const stage=modal.querySelector('.viewer-stage')
+const photo=stage.querySelector('img')
+const zoomControl=modal.querySelector('.magnify')
+const hint=modal.querySelector('.gesture-tip')
+const fingers=new Map()
+let scale=1,panX=0,panY=0,start,swipe=false
+const clampAxis=(value,limit)=>Math.max(-limit,Math.min(limit,value))
+function drawPhoto(offset=0){
+ panX=clampAxis(panX,Math.max(0,(photo.offsetWidth*scale-stage.clientWidth)/2))
+ panY=clampAxis(panY,Math.max(0,(photo.offsetHeight*scale-stage.clientHeight)/2))
+ photo.style.transform='translate3d('+(panX+offset)+'px,'+panY+'px,0) scale('+scale+')'
+ const enlarged=scale>1
+ if(stage.classList.contains('enlarged')!==enlarged||!hint.textContent){
+  stage.classList.toggle('enlarged',enlarged)
+  zoomControl.textContent=enlarged?'1×':'2×'
+  zoomControl.setAttribute('aria-label',enlarged?'Restaurar tamanho original':'Ampliar imagem')
+  hint.textContent=enlarged?'Arraste para explorar · Toque em 1× para voltar':'Deslize para trocar · Afaste dois dedos para ampliar'
+ }
+}
+function resetViewer(){
+ fingers.clear()
+ swipe=false
+ scale=1
+ panX=panY=0
+ photo.getAnimations().forEach(a=>a.cancel())
+ drawPhoto()
+}
+function navigatePhoto(direction){
+ const visible=modalViews.filter(btn=>!btn.hidden)
+ const current=visible.findIndex(btn=>btn.getAttribute('aria-pressed')==='true')
+ setView(activeDemo,(current+direction+visible.length)%visible.length)
+ if(!reduced.matches)photo.animate([{opacity:.35,transform:'translateX('+direction*10+'%)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'})
+}
+zoomControl.onclick=()=>{
+ if(scale>1)return resetViewer()
+ scale=2
+ drawPhoto()
+}
+modal.addEventListener('keydown',e=>{
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault()
+  navigatePhoto(e.key==='ArrowRight'?1:-1)
+ }
+})
+function gesture(){
+ const [a,b=a]=fingers.values()
+ const rect=stage.getBoundingClientRect()
+ return {x:(a.clientX+b.clientX-rect.left-rect.right)/2,
+         y:(a.clientY+b.clientY-rect.top-rect.bottom)/2,
+         distance:Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)),
+         scale,panX,panY}
+}
+stage.onpointerdown=e=>{
+ if(e.button!==0||fingers.size>=2)return
+ stage.setPointerCapture(e.pointerId)
+ fingers.set(e.pointerId,e)
+ swipe=fingers.size===1&&scale===1
+ photo.getAnimations().forEach(a=>a.cancel())
+ drawPhoto()
+ start=gesture()
+}
+stage.onpointermove=e=>{
+ if(!fingers.has(e.pointerId))return
+ fingers.set(e.pointerId,e)
+ const now=gesture()
+ if(swipe){
+  drawPhoto((now.x-start.x)*.45)
+  return
+ }
+ scale=Math.min(6,Math.max(1,start.scale*now.distance/start.distance))
+ panX=now.x-(start.x-start.panX)*scale/start.scale
+ panY=now.y-(start.y-start.panY)*scale/start.scale
+ drawPhoto()
+}
+function endGesture(e){
+ if(!fingers.has(e.pointerId))return
+ fingers.set(e.pointerId,e)
+ const now=gesture(),dx=now.x-start.x,dy=now.y-start.y
+ fingers.delete(e.pointerId)
+ if(swipe&&e.type==='pointerup'&&Math.abs(dx)>Math.max(36,Math.min(80,stage.clientWidth*.12))&&Math.abs(dx)>Math.abs(dy)*1.3){
+  navigatePhoto(dx<0?1:-1)
+  return
+ }
+ swipe=false
+ if(scale<1.04)scale=1
+ drawPhoto()
+ if(fingers.size)start=gesture()
+}
+stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=endGesture
+photo.onload=()=>drawPhoto()
+new ResizeObserver(()=>{if(modal.open)drawPhoto()}).observe(stage)
