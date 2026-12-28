@@ -170,3 +170,14 @@ body:has(dialog[open]){overflow:hidden}
 .balance em,.balance p{display:block;color:#bacbdd;font-size:14px;font-style:normal;margin:0}
 @media(max-width:850px){.impact{grid-template-columns:1fr;gap:22px;margin-top:38px;padding-top:38px}}
 @media(max-width:480px){.balance dl>div{flex-direction:column;gap:4px}.balance small{letter-spacing:1px}}
+.meter:after{width:calc(100% / var(--count,11))}
+#setores{margin-top:64px}
+#setores h3{font-size:clamp(30px,3vw,44px)}
+#setores p{max-width:760px}
+.areas{display:grid;grid-template-columns:1fr 1fr;column-gap:5%;align-items:start;margin:28px 0}
+.areas details{padding:0 0 14px}
+.areas summary{padding:13px 0 0;margin:0 0 6px;min-height:44px}
+.areas button{display:block;color:var(--mint);background:none;padding:0;border:0;margin-top:8px;min-height:46px}
+#setores .btn{width:fit-content}
+@media(max-width:760px){.areas{grid-template-columns:1fr}.areas summary{font-size:17px}}
+.shortcuts{display:flex;flex-wrap:wrap;gap:0 24px;margin:-16px 0 18px}.shortcuts a{display:flex;align-items:center;color:var(--mint);min-height:44px;font-size:15px}#setores{scroll-margin-top:24px}

@@ -110,6 +110,7 @@ renderKnot()
 
 
 const track=get('.track'), slides=[...track.children], modal=get('#projetos dialog')
+get('.meter').style.setProperty('--count',slides.length)
 let selected=0
 function goToProject(index){
   selected=(index+slides.length)%slides.length
@@ -119,7 +120,7 @@ function showProject(){
   selected=Math.round(track.scrollLeft/track.clientWidth)
   slides.forEach((slide,i)=>slide.classList.toggle('current',i===selected))
   get('.meter').style.setProperty('--step',selected*100+'%')
-  get('.controls output').textContent='0'+(selected+1)+' / 04'
+  get('.controls output').textContent=String(selected+1).padStart(2,'0')+' / '+slides.length
   get('.controls output').setAttribute('aria-label',slides[selected].querySelector('h3').textContent)
 }
 showProject()
@@ -132,7 +133,7 @@ track.addEventListener('scroll',()=>{
 get('.controls button').onclick=()=>goToProject(selected-1)
 get('.controls button:last-child').onclick=()=>goToProject(selected+1)
 get('#projetos').addEventListener('keydown',event=>{
- if(modal.open||!['ArrowLeft','ArrowRight'].includes(event.key))return
+ if(!event.target.closest('.track,.controls')||modal.open||!['ArrowLeft','ArrowRight'].includes(event.key))return
  event.preventDefault()
  goToProject(selected+(event.key==='ArrowRight'?1:-1))
  track.focus({preventScroll:true})
@@ -146,3 +147,11 @@ slides.forEach(slide=>{
  }
 })
 modal.onclick=e=>{if(e.target.tagName!=='IMG')modal.close()}
+
+document.querySelectorAll('[data-slide]').forEach(button=>{
+ button.onclick=()=>{
+  goToProject(Number(button.dataset.slide))
+  track.focus({preventScroll:true})
+  track.scrollIntoView({block:'center'})
+ }
+})
