@@ -187,3 +187,24 @@ body:has(dialog[open]){overflow:hidden}
 .filter output,.slide em{color:#9ed6ff;font-size:14px;font-style:normal}
 .filter output{margin-left:auto}
 @media(max-width:600px){.filter{gap:10px}.filter select{order:3;width:100%}}
+.intro{margin:-12px 0 24px}
+.filter{align-items:end;scroll-margin-top:10px}
+.filter label{min-width:0;flex:1;display:grid;gap:6px}
+.filter select{width:100%;min-width:0}
+.filter output{padding-bottom:12px}
+.screens,.zoom{width:100%;min-width:0}
+.zoom{display:block}
+.views{display:flex;gap:6px;justify-content:center;padding-top:12px}
+.views button{margin:0;width:auto;height:auto;min-height:44px;padding:6px 16px;color:#d9eaff;font:650 15px Manrope,sans-serif;border-radius:9px;border:1px solid #3d6084;background:#091e39}
+.views button[aria-pressed=true]{background:#8ddeff;color:#061628}
+dialog img{max-height:calc(98dvh - 116px)}
+@media(max-width:650px){
+.filter{display:grid;grid-template-columns:1fr;gap:8px}
+.filter label{font-size:14px}
+.filter select{font-size:16px}
+.filter output{margin:0;padding:0}
+.views button{padding:6px 10px;font-size:13px}
+.views{gap:4px}
+}
+@media(max-width:360px){.views button{padding-inline:6px}}
+@media(prefers-reduced-motion:no-preference){.slide.current>.screens{animation:none}}

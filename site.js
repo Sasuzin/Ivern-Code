@@ -110,7 +110,8 @@ renderKnot()
 
 
 const track=get('.track'), allSlides=[...track.children], modal=get('#projetos dialog')
-const sectors=["Operações","Inteligência artificial","Comercial","Gestão interna","Compras","Comércio exterior","Atendimento","Financeiro","Educação","Jurídico e regulatório","Comércio exterior","Recursos humanos","Financeiro","Jurídico e regulatório","Comércio exterior"]
+const sectors=allSlides.map(el=>el.querySelector('small').textContent)
+const picker=get('#project')
 const sector=get('#sector')
 for(const name of [...new Set(sectors)].sort((a,b)=>a.localeCompare(b,'pt-BR'))){
  sector.add(new Option(name,name))
@@ -122,6 +123,7 @@ function filterProjects(){
    slide.classList.remove('current')
    return !slide.hidden
  })
+ picker.replaceChildren(...slides.map((el,i)=>new Option(el.querySelector('h3').textContent,i)))
  slides.forEach((el,i)=>el.setAttribute('aria-label',(i+1)+' de '+slides.length))
  get('.meter').style.setProperty('--count',slides.length)
  get('.controls').hidden=slides.length===1
@@ -130,14 +132,19 @@ function filterProjects(){
  showProject()
 }
 sector.onchange=filterProjects
+picker.onchange=()=>goToProject(+picker.value,true)
 let selected=0
-function goToProject(index){
+function goToProject(index,instant=false){
   selected=(index+slides.length)%slides.length
-  track.scrollTo({left:selected*track.clientWidth})
+  track.scrollTo({left:selected*track.clientWidth,behavior:instant?'instant':'auto'})
 }
 function showProject(){
   selected=Math.max(0,Math.min(slides.length-1,Math.round(track.scrollLeft/track.clientWidth)))
-  slides.forEach((slide,i)=>slide.classList.toggle('current',i===selected))
+  picker.selectedIndex=selected
+ slides.forEach((slide,i)=>{
+  slide.classList.toggle('current',i===selected)
+  slide.inert=i!==selected
+ })
   get('.meter').style.setProperty('--step',selected*100+'%')
   get('.controls output').textContent=String(selected+1).padStart(2,'0')+' / '+slides.length
   get('.controls output').setAttribute('aria-label',slides[selected].querySelector('h3').textContent)
@@ -157,23 +164,46 @@ get('#projetos').addEventListener('keydown',event=>{
  goToProject(selected+(event.key==='ArrowRight'?1:-1))
  track.focus({preventScroll:true})
 })
-allSlides.forEach(slide=>{
+let activeDemo
+const modalViews=[...modal.querySelectorAll('.views button')]
+function setView(slide,index){
+ const buttons=[...slide.querySelectorAll('.views button')]
  const img=slide.querySelector('img')
- slide.querySelector('button').onclick=()=>{
-   modal.querySelector('img').src=img.src
-   modal.querySelector('img').alt=img.alt
-   modal.showModal()
+ buttons.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===index))
+ img.alt=buttons[index].textContent+' · '+slide.querySelector('h3').textContent+' · dados fictícios'
+ img.src=buttons[index].dataset.src
+ if(slide===activeDemo){
+  modalViews.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===index))
+  modal.querySelector('img').src=img.src
+  modal.querySelector('img').alt=img.alt
+ }
+}
+allSlides.forEach(slide=>{
+ const buttons=[...slide.querySelectorAll('.views button')]
+ buttons.forEach((button,i)=>button.onclick=()=>setView(slide,i))
+ slide.querySelector('.zoom').onclick=()=>{
+  activeDemo=slide
+  setView(slide,buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true'))
+  modal.showModal()
+ }
+ slide.querySelector('a').onclick=()=>{
+  const field=get('textarea')
+  if(!field.value.trim()||field.value===field.dataset.suggestion){
+   field.value='Gostaria de uma solução semelhante a '+slide.querySelector('h3').textContent+' para minha empresa.'
+   field.dataset.suggestion=field.value
+  }
  }
 })
-modal.onclick=e=>{if(e.target.tagName!=='IMG')modal.close()}
-
+modalViews.forEach((button,i)=>button.onclick=()=>setView(activeDemo,i))
+modal.onclick=e=>{if(e.target===modal||e.target===modal.firstElementChild)modal.close()}
+modal.onclose=()=>{activeDemo=null}
 document.querySelectorAll('[data-slide]').forEach(button=>{
  button.onclick=()=>{
-  sector.value=''
+  const index=Number(button.dataset.slide)
+  sector.value=sectors[index]
   filterProjects()
-  goToProject(Number(button.dataset.slide))
+  goToProject(slides.indexOf(allSlides[index]),true)
   track.focus({preventScroll:true})
-  track.scrollIntoView({block:'center'})
+  get('.filter').scrollIntoView({block:'start'})
  }
 })
-
