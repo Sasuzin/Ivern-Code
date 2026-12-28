@@ -253,3 +253,19 @@ dialog img{margin-inline:auto}
  .slide h3+p,.slide .use-case p{font-size:15px}
  .slide .use-case{margin-top:14px;padding-top:12px}
 }
+
+.hero canvas{cursor:grab;touch-action:pan-y pinch-zoom;aspect-ratio:100/88}
+.hero canvas:active{cursor:grabbing}
+.motion-tools{position:absolute;display:flex;align-items:center;gap:8px;bottom:18px;left:75%;transform:translateX(-50%);z-index:1}
+.motion-tools button{display:flex;align-items:center;justify-content:center;gap:9px;height:44px;border-radius:24px;border:1px solid #749fc44d;background:#03152ed9;color:#c9e8ff;font-size:13px;font-weight:650;white-space:nowrap;padding:0 16px;backdrop-filter:blur(10px)}
+.motion-tools .pause{width:44px;padding:0}
+.motion-tools svg{color:#70e4ff}
+.motion-tools button:hover,.motion-tools button:focus-visible{background:#103664;border-color:#75dcff}
+@media(max-width:700px){.motion-tools{position:static;order:3;transform:none;align-self:center;margin-bottom:12px}.hero canvas{margin-block:-3%}}
+@media(prefers-reduced-motion:no-preference){
+ #servicos article{position:relative;isolation:isolate}
+ #servicos article:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(230px at var(--spot-x) var(--spot-y),#197ae846,transparent);opacity:0;transition:opacity .35s;pointer-events:none}
+ #servicos article:hover:before{opacity:1}
+ #servicos article svg{transition:transform .55s cubic-bezier(.2,1.6,.4,1)}
+ #servicos article:hover svg{transform:translateY(-4px) rotate(-9deg) scale(1.16)}
+}
