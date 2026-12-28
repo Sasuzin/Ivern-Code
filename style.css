@@ -181,3 +181,9 @@ body:has(dialog[open]){overflow:hidden}
 #setores .btn{width:fit-content}
 @media(max-width:760px){.areas{grid-template-columns:1fr}.areas summary{font-size:17px}}
 .shortcuts{display:flex;flex-wrap:wrap;gap:0 24px;margin:-16px 0 18px}.shortcuts a{display:flex;align-items:center;color:var(--mint);min-height:44px;font-size:15px}#setores{scroll-margin-top:24px}
+.slide[hidden],.controls[hidden]{display:none}
+.filter{display:flex;align-items:center;gap:16px;margin:0 0 22px;flex-wrap:wrap}
+.filter select{background:#091e39;margin:0;width:270px;max-width:100%;border-color:#365476}
+.filter output,.slide em{color:#9ed6ff;font-size:14px;font-style:normal}
+.filter output{margin-left:auto}
+@media(max-width:600px){.filter{gap:10px}.filter select{order:3;width:100%}}

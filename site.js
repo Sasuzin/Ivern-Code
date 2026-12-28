@@ -13,7 +13,7 @@ get('form').onsubmit=async e=>{
   e.preventDefault()
   const field=get('textarea')
   if(!field.value.trim())return field.focus()
-  const pedido='Olá, Ivern Code! Gostaria de um orçamento.\n'+get('select').value+'\n'+field.value.trim()
+  const pedido='Olá, Ivern Code! Gostaria de um orçamento.\n'+get('form select').value+'\n'+field.value.trim()
   window.open("https://wa.me/5511992162667?text="+encodeURIComponent(pedido),"_blank","noopener")
 }
 // Superfície tubular de um nó de trevo, desenhada com partículas.
@@ -109,21 +109,40 @@ renderKnot()
 
 
 
-const track=get('.track'), slides=[...track.children], modal=get('#projetos dialog')
-get('.meter').style.setProperty('--count',slides.length)
+const track=get('.track'), allSlides=[...track.children], modal=get('#projetos dialog')
+const sectors=["Operações","Inteligência artificial","Comercial","Gestão interna","Compras","Comércio exterior","Atendimento","Financeiro","Educação","Jurídico e regulatório","Comércio exterior","Recursos humanos","Financeiro","Jurídico e regulatório","Comércio exterior"]
+const sector=get('#sector')
+for(const name of [...new Set(sectors)].sort((a,b)=>a.localeCompare(b,'pt-BR'))){
+ sector.add(new Option(name,name))
+}
+let slides=allSlides
+function filterProjects(){
+ slides=allSlides.filter((slide,i)=>{
+   slide.hidden=!!sector.value && sectors[i]!==sector.value
+   slide.classList.remove('current')
+   return !slide.hidden
+ })
+ slides.forEach((el,i)=>el.setAttribute('aria-label',(i+1)+' de '+slides.length))
+ get('.meter').style.setProperty('--count',slides.length)
+ get('.controls').hidden=slides.length===1
+ get('#total').textContent=slides.length+(slides.length===1?' projeto':' projetos')
+ track.scrollTo({left:0,behavior:'instant'})
+ showProject()
+}
+sector.onchange=filterProjects
 let selected=0
 function goToProject(index){
   selected=(index+slides.length)%slides.length
   track.scrollTo({left:selected*track.clientWidth})
 }
 function showProject(){
-  selected=Math.round(track.scrollLeft/track.clientWidth)
+  selected=Math.max(0,Math.min(slides.length-1,Math.round(track.scrollLeft/track.clientWidth)))
   slides.forEach((slide,i)=>slide.classList.toggle('current',i===selected))
   get('.meter').style.setProperty('--step',selected*100+'%')
   get('.controls output').textContent=String(selected+1).padStart(2,'0')+' / '+slides.length
   get('.controls output').setAttribute('aria-label',slides[selected].querySelector('h3').textContent)
 }
-showProject()
+filterProjects()
 track.addEventListener('scrollend',showProject)
 let settling
 track.addEventListener('scroll',()=>{
@@ -138,7 +157,7 @@ get('#projetos').addEventListener('keydown',event=>{
  goToProject(selected+(event.key==='ArrowRight'?1:-1))
  track.focus({preventScroll:true})
 })
-slides.forEach(slide=>{
+allSlides.forEach(slide=>{
  const img=slide.querySelector('img')
  slide.querySelector('button').onclick=()=>{
    modal.querySelector('img').src=img.src
@@ -150,8 +169,11 @@ modal.onclick=e=>{if(e.target.tagName!=='IMG')modal.close()}
 
 document.querySelectorAll('[data-slide]').forEach(button=>{
  button.onclick=()=>{
+  sector.value=''
+  filterProjects()
   goToProject(Number(button.dataset.slide))
   track.focus({preventScroll:true})
   track.scrollIntoView({block:'center'})
  }
 })
+
