@@ -243,3 +243,13 @@ dialog img{margin-inline:auto}
  dialog .origin{margin-block:3px;font-size:11px}
  dialog .views{padding-top:3px}
 }
+
+.slide .use-case{margin:18px 0 10px;padding:15px 0 0;border-top:1px solid #8ddeff3d}
+.slide .use-case h4{font:700 18px/1.35 Manrope,sans-serif;color:#95e1ff;margin:0}
+.slide .use-case p{font-size:16px;line-height:1.58;color:#d6e5f6;margin:7px 0}
+.slide h3+p{font-size:17px;line-height:1.55;margin:12px 0}
+@media(max-width:760px){
+ .slide .use-case h4{font-size:17px}
+ .slide h3+p,.slide .use-case p{font-size:15px}
+ .slide .use-case{margin-top:14px;padding-top:12px}
+}
