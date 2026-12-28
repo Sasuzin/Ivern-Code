@@ -77,8 +77,9 @@ function renderKnot(){
  geometry.setAttribute('position',new THREE.Float32BufferAttribute(xyz,3))
  geometry.setAttribute('color',new THREE.Float32BufferAttribute(rgb,3))
  const knot=new THREE.Points(geometry,new THREE.PointsMaterial({
-   vertexColors:true,size:.105,transparent:true,opacity:.76,depthWrite:false,blending:THREE.AdditiveBlending
+   vertexColors:true,size:.105,transparent:true,opacity:.46,depthWrite:false,blending:THREE.AdditiveBlending
  }))
+ knot.scale.setScalar(innerWidth < 700 ? .86 : .81)
  scene.add(knot)
  let x=0,y=0,active=true,frame
  window.addEventListener('pointermove',e=>{
@@ -100,3 +101,4 @@ function renderKnot(){
  refresh()
 }
 renderKnot()
+

@@ -95,3 +95,4 @@ a,button,.symbol{transition:all .3s}
 details[open]{animation:enter .35s}
 }
 @media(max-width:700px){.symbol{width:32px;height:32px}}
+footer.bar{height:165px}.full-logo{width:160px} @media(max-width:700px){canvas{margin:-2% -6%}}
