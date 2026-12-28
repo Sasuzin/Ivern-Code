@@ -4,6 +4,7 @@ function toggle(open){
   menu.setAttribute('aria-expanded',String(open))
   get('nav').classList.toggle('open',open)
 }
+document.addEventListener('click',e=>{if(!e.target.closest('header'))toggle(false)})
 menu.onclick=()=>toggle(menu.getAttribute('aria-expanded')==='false')
 get('nav').onclick=()=>toggle(false)
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)})
@@ -17,8 +18,8 @@ get('form').onsubmit=async e=>{
 }
 // Superfície tubular de um nó de trevo, desenhada com partículas.
 const canvas=get('canvas')
-canvas.width=1500
-canvas.height=1320
+canvas.width=innerWidth<701?900:1500
+canvas.height=canvas.width*.88
 
 const {sin,cos,PI}=Math
 const tau=2*PI
@@ -59,6 +60,7 @@ function renderKnot(){
  const gl=canvas.getContext('webgl2',{alpha:true,antialias:true})
  if(!gl){
    const ctx=canvas.getContext('2d')
+   ctx.scale(canvas.width/1500,canvas.width/1500)
    for(const [x,y,z] of points){
      ctx.fillStyle='hsla('+(207+7*x)+' 100% '+(60+z*14)+'% / .55)'
      ctx.fillRect(750+x*190,708+y*190,2.8,2.8)
@@ -81,12 +83,15 @@ function renderKnot(){
  }))
  knot.scale.setScalar(innerWidth < 700 ? .86 : .81)
  scene.add(knot)
- let x=0,y=0,active=true,frame
+ let x=0,y=0,active=true,frame,last=-100
+ window.addEventListener("resize",()=>{knot.scale.setScalar(innerWidth < 700 ? .86 : .81);refresh()})
  window.addEventListener('pointermove',e=>{
    x=e.clientX/innerWidth-.5
    y=e.clientY/innerHeight-.5
  })
  function draw(time){
+   if(innerWidth<901 && !reduced.matches && time-last<32){frame=requestAnimationFrame(draw);return}
+   last=time
    const t=reduced.matches?0:time*.001
    knot.rotation.z=.15*sin(t*.5)
    knot.rotation.y+=(.45*sin(t*.64)+x*.7-knot.rotation.y)*.05
@@ -101,4 +106,5 @@ function renderKnot(){
  refresh()
 }
 renderKnot()
+
 
