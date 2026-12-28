@@ -269,3 +269,82 @@ dialog img{margin-inline:auto}
  #servicos article svg{transition:transform .55s cubic-bezier(.2,1.6,.4,1)}
  #servicos article:hover svg{transform:translateY(-4px) rotate(-9deg) scale(1.16)}
 }
+
+/* Ritmo de leitura e ações por serviço */
+.page-progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:9;pointer-events:none;transform-origin:left;background:linear-gradient(90deg,#366eff,#71efff);box-shadow:0 0 12px #299aff91}
+#servicos article{display:flex;flex-direction:column;align-items:flex-start}
+#servicos article a{min-height:44px;display:inline-flex;align-items:center;margin:auto 0 -10px;padding-top:15px;font-size:14px;font-weight:750}
+#servicos article svg{flex:none}
+#servicos article:last-child br{display:none}
+.motion-tools{left:auto;right:0;transform:none}
+.balance strong span{color:inherit;font-variant-numeric:tabular-nums}
+.balance dl>div{position:relative;padding-bottom:19px}
+.balance dl>div:after{content:"";position:absolute;bottom:6px;left:0;right:0;height:3px;border-radius:6px;background:linear-gradient(90deg,#3382ff,#51dcff);transform-origin:left}
+.balance dl>div:first-child:after{width:25%}
+.balance dl>div:last-child:after{width:35.714%;background:#ffa675}
+#processo .grid{position:relative}
+#processo article{position:relative;padding-top:26px}
+.step-number{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;color:#a2edff;background:#0d2b51;border:1px solid #3379b4;font-weight:800;font-size:18px}
+#processo .grid:before{content:"";position:absolute;z-index:1;top:52px;left:92px;right:calc(33.33% - 45px);height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,#2277ce 10%,#80ebff 97%,white);transform-origin:left;box-shadow:0 0 10px #32caff66}
+#processo .step-number{position:relative;z-index:2;box-shadow:0 0 0 7px #071932,0 0 22px #2da9ff80}
+#contato .wrap{position:relative}
+.signature{width:clamp(220px,29vw,390px);height:auto;position:absolute;right:0;top:24%;stroke:#66cdff;stroke-linecap:round;opacity:.42;pointer-events:none;filter:drop-shadow(0 0 14px #1674ff)}
+#faq summary,.areas summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+#faq summary:after,.areas summary:after{content:"+";font-size:22px;font-weight:500;color:var(--mint);line-height:1}
+details[open]>summary:after{transform:rotate(45deg)}
+@media(max-width:1160px){.signature{width:170px;top:38%}}
+@media(max-width:1000px){.signature{display:none}}
+@media(max-width:900px){
+ #processo .grid{grid-template-columns:1fr}
+ #processo article{padding:24px 20px 24px 87px}
+ #processo h3{margin-top:3px}
+ #processo .step-number{position:absolute;top:23px;left:18px;width:46px;height:46px}
+ #processo .grid:before{width:2px;height:auto;top:46px;left:41px;right:auto;bottom:calc(33.33% - 22px);background:linear-gradient(#2378cc,#79e8ff);transform-origin:top}
+}
+@media(max-width:700px){
+ .motion-tools{margin-top:-22px;align-self:flex-end}
+ .signature{display:block;width:78px;top:-7px;right:0;opacity:.7;filter:none}
+ #contato h2{max-width:calc(100% - 75px)}
+ #contato small{max-width:calc(100% - 75px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ @keyframes traceIcon{from{stroke-dashoffset:135}to{stroke-dashoffset:0}}
+ @keyframes expandBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ @keyframes unveil{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes stepIn{from{transform:scale(.64);opacity:.4}60%{transform:scale(1.12)}to{transform:scale(1);opacity:1}}
+ @keyframes approach{from{opacity:.2;transform:perspective(1100px) rotateX(9deg) translateY(38px) scale(.95)}to{opacity:1;transform:none}}
+ #servicos article.shown{transition-delay:var(--delay),var(--delay),0s}
+ #servicos article.shown svg>*{stroke-dasharray:135;animation:traceIcon 1.35s var(--delay) both}
+ #servicos article:after{content:"";position:absolute;top:0;left:10%;width:80%;height:1px;background:linear-gradient(90deg,transparent,#71dcff,transparent);transform:scaleX(var(--progress,0));pointer-events:none}
+ .wrap>small.arrived,#setores h3.arrived{animation:unveil .8s ease-out both}
+ .track.arrived,.impact>div.arrived{animation:approach .8s cubic-bezier(.2,.75,.25,1) both}
+ .balance.arrived dl>div:after{animation:expandBar 1.1s .15s both}
+ .balance.arrived dl>div:nth-child(2):after{animation-delay:.32s}
+ .balance.arrived dl>div:last-child:after{animation-delay:.48s}
+ .signature.arrived path{stroke-dasharray:1;animation:trace 1.8s cubic-bezier(.3,.5,.4,1) both}
+ .signature.arrived path:nth-child(n+4){animation-delay:.55s}
+ #processo .grid:before{transform:scaleX(var(--progress,0))}
+ #processo .arrived .step-number{animation:stepIn .65s .15s both}
+ #processo .arrived:nth-child(2) .step-number{animation-delay:.28s}
+ #processo .arrived:nth-child(3) .step-number{animation-delay:.42s}
+ #equipe article.reveal:not(.shown){transform:translateX(-8%) rotate(-2deg)}
+ #equipe article+article.reveal:not(.shown){transform:translateX(8%) rotate(2deg)}
+ #equipe article{background:radial-gradient(ellipse at 100% calc(100% - var(--progress,0)*100%),#10448099,transparent 70%),#071932}
+ #contato{background:radial-gradient(ellipse at 90% calc(100% - var(--progress,0)*60%),#124080,#041328 70%)}
+ #contato :is(select,textarea):focus{box-shadow:0 0 24px #2184db42;outline:1px solid #65dfff}
+ summary:after{transition:transform .35s}
+ @media(max-width:900px){#processo .grid:before{transform:scaleY(min(1,calc(var(--progress,0)*1.25)))}}
+ @media(max-width:700px){#servicos article.shown{transition-delay:0s}}
+}
+
+#projetos,#faq{padding-top:0}
+.ribbon{width:100%;height:clamp(62px,8vw,120px);display:block;overflow:hidden;stroke-width:.9;pointer-events:none;opacity:.88}
+.ribbon .spark{stroke:#b7f9ff;stroke-width:1.6;stroke-opacity:.95;stroke-dasharray:80 1550}
+@media(prefers-reduced-motion:no-preference){
+ .ribbon path{transform-origin:center;transform:scaleY(calc(.35 + var(--progress,.5)*.95))}
+ .ribbon .spark{stroke-dashoffset:calc(100 - var(--progress,0)*1530)}
+}
+@media(max-width:700px){.ribbon{opacity:.75;stroke-width:.7}}
+@media(min-width:1001px) and (max-width:1160px){.signature{width:16%;right:0}}
