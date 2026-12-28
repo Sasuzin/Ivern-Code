@@ -108,3 +108,41 @@ function renderKnot(){
 renderKnot()
 
 
+
+const track=get('.track'), slides=[...track.children], modal=get('#projetos dialog')
+let selected=0
+function goToProject(index){
+  selected=(index+slides.length)%slides.length
+  track.scrollTo({left:selected*track.clientWidth})
+}
+function showProject(){
+  selected=Math.round(track.scrollLeft/track.clientWidth)
+  slides.forEach((slide,i)=>slide.classList.toggle('current',i===selected))
+  get('.meter').style.setProperty('--step',selected*100+'%')
+  get('.controls output').textContent='0'+(selected+1)+' / 04'
+  get('.controls output').setAttribute('aria-label',slides[selected].querySelector('h3').textContent)
+}
+showProject()
+track.addEventListener('scrollend',showProject)
+let settling
+track.addEventListener('scroll',()=>{
+ clearTimeout(settling)
+ settling=setTimeout(showProject,160)
+})
+get('.controls button').onclick=()=>goToProject(selected-1)
+get('.controls button:last-child').onclick=()=>goToProject(selected+1)
+get('#projetos').addEventListener('keydown',event=>{
+ if(modal.open||!['ArrowLeft','ArrowRight'].includes(event.key))return
+ event.preventDefault()
+ goToProject(selected+(event.key==='ArrowRight'?1:-1))
+ track.focus({preventScroll:true})
+})
+slides.forEach(slide=>{
+ const img=slide.querySelector('img')
+ slide.querySelector('button').onclick=()=>{
+   modal.querySelector('img').src=img.src
+   modal.querySelector('img').alt=img.alt
+   modal.showModal()
+ }
+})
+modal.onclick=e=>{if(e.target.tagName!=='IMG')modal.close()}
