@@ -1,6 +1,9 @@
 <p align="center">
   <a href="https://sasuzin.github.io/Ivern-Code/">
-    <img src="docs/ivern-code.jpg" width="100%" alt="Ivern Code — Software feito sob medida. Página inicial com o símbolo de três espirais luminosas.">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/ivern-code.jpg">
+      <img src="docs/ivern-code.gif" width="100%" alt="Ivern Code — Software feito sob medida. Partículas azuis percorrem as três espirais da marca.">
+    </picture>
   </a>
 </p>
 
@@ -20,17 +23,52 @@ Fundada por **Luis Felipe Galvão Torrado** e **Luigi Boscariol**, a Ivern Code 
 
 <p align="center"><strong>44 projetos e módulos</strong> &nbsp; · &nbsp; <strong>15 setores</strong> &nbsp; · &nbsp; <strong>109 imagens</strong></p>
 
+Selecione uma tela para ver os detalhes em tamanho original. Todos os exemplos usam dados fictícios.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="projetos/real-7-2.webp"><img src="projetos/real-7-2.webp" width="100%" alt="Funil de vendas com oportunidades por etapa"></a>
+      <h4>Lívia · Atendimento</h4>
+      <p>O atendente recupera a conversa no WhatsApp e agenda o retorno. No funil, o gestor vê quais clientes ainda aguardam uma proposta.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="projetos/real-12-0.webp"><img src="projetos/real-12-0.webp" width="100%" alt="Evolução da equipe e distribuição por departamento"></a>
+      <h4>Vértice RH · Pessoas</h4>
+      <p>O RH acompanha o tamanho da equipe ao longo dos meses, compara departamentos e consulta as vagas em aberto.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="projetos/real-5-3.webp"><img src="projetos/real-5-3.webp" width="100%" alt="Conferência de uma requisição no almoxarifado"></a>
+      <h4>Severus · Compras</h4>
+      <p>Antes de cotar, o comprador confere o estoque item por item. Se houver saldo suficiente, ele atende a requisição com o material disponível.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="projetos/real-15-0.webp"><img src="projetos/real-15-0.webp" width="100%" alt="Processos de importação por fase e modal"></a>
+      <h4>Fluxo Comex · Importação</h4>
+      <p>A equipe identifica embarques com pendências. Se o peso na fatura estiver incorreto, o analista registra quem deve corrigir o documento e até quando.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="projetos/real-44-2.webp"><img src="projetos/real-44-2.webp" width="100%" alt="Revisão do código NCM sugerido"></a>
+      <h4>Classificador fiscal · Mercadorias</h4>
+      <p>O sistema sugere um código NCM a partir da descrição da mercadoria. O analista pode corrigir o código e justificar a decisão antes de aprovar.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="projetos/real-45-2.webp"><img src="projetos/real-45-2.webp" width="100%" alt="Conferência de notas fiscais recebidas"></a>
+      <h4>Blue Fiscal IA · Notas fiscais</h4>
+      <p>A IA extrai dados de fotos, PDFs e arquivos XML. Quando os totais divergem, o operador localiza a nota nas pendências e revisa o rascunho.</p>
+    </td>
+  </tr>
+</table>
+
 Na [galeria de projetos](https://sasuzin.github.io/Ivern-Code/#projetos), escolha um setor e percorra as telas de cada solução. No celular, toque em **Ampliar**, afaste dois dedos para ver os detalhes e volte a 1× para deslizar entre as imagens.
 
-| Solução | Como a equipe usa |
-| --- | --- |
-| **CRM pelo WhatsApp** | Depois de uma visita, o vendedor dita o que ficou combinado, revisa o resumo gerado pela IA e confirma o próximo contato no CRM. |
-| **Severus** | Antes de pedir uma cotação, o comprador compara a requisição com o estoque. Se já houver material suficiente, pode atender o pedido pelo almoxarifado. |
-| **Fluxo Comex** | Ao identificar uma divergência na fatura, o analista registra a pendência, indica quem precisa agir e acompanha o prazo de correção. |
-| **Vértice RH** | O recrutador confere o contrato, a unidade, o número de vagas e os requisitos antes de publicar uma oportunidade. |
-| **Hermes SGI** | O colaborador pergunta como executar uma tarefa e recebe a orientação com a referência e a revisão do procedimento consultado. |
+Na galeria, você também pode conhecer o **CRM pelo WhatsApp**, que transforma áudios de visitas em registros comerciais para o vendedor revisar, e o **Hermes SGI**, que responde a dúvidas citando a versão do procedimento consultado.
 
-> As demonstrações usam dados fictícios. Algumas telas vêm de módulos isolados. Para automações sem interface própria, a galeria mostra o sistema que recebe os resultados. O código dos sistemas de clientes permanece fora deste repositório.
+> Algumas telas vêm de módulos isolados. Para automações sem interface própria, a galeria mostra o sistema que recebe os resultados. O código dos sistemas de clientes permanece fora deste repositório.
 
 ## Quando vale a pena ter um sistema próprio?
 
